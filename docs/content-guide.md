@@ -198,8 +198,8 @@ The partner row in section 0.5/ holds MicroAGI, embark.law, Rerun and Earthling.
 The first, second and fourth are Framer components. Rerun was added by hand: a
 plain anchor with the class `esra-partner-rerun`, present in `index.html` and
 in the home bundle, pointing at `assets/images/rerun-wordmark-black.svg`. Its
-size, and the left-aligned grid the row is laid out in (four across, two on a
-tablet, one on a phone), are in the
+size, and the rules that make the logos flow from the left and wrap onto
+further rows, are in the
 `esra-mobile-fixes` stylesheet. Add a further partner the same way, and add its
 host to `PARTNER_LINKS` in `scripts/check-breakpoints.mjs`.
 
