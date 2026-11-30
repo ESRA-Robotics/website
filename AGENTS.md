@@ -211,7 +211,7 @@ mechanism; leave the facts to a human.
 ## Layout
 
 ```
-index.html              Home page: hero, pillars, network, partners, application
+index.html              Home page: hero, pillars, network, partners, contact
                         (its <head> also holds the esra-mobile-fixes stylesheet)
 imprint/index.html      Imprint and privacy notice, served at /imprint/
 404.html                Not-found page, hand-written, no bundle

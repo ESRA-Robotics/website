@@ -48,7 +48,7 @@ This is the single most common mistake made on this repository. Use the helper
 instead, which changes both copies at once:
 
 ```bash
-python3 scripts/edit-text.py "We are currently looking for new members" "We are now closed for applications"
+python3 scripts/edit-text.py "ENABLING EUROPEAN STUDENT ROBOTICS" "ENABLING EUROPEAN STUDENT ROBOTICS CLUBS"
 ```
 
 Add `--dry-run` to see what it would touch. It prints how many replacements it
@@ -124,7 +124,7 @@ The custom domain is set by the `CNAME` file. HTTPS is enforced, and
 ## What is where
 
 ```
-index.html              Home page: hero, pillars, member network, partners, application
+index.html              Home page: hero, pillars, member network, partners, contact
 imprint/index.html      Imprint and privacy notice, served at /imprint/
 404.html                Not-found page. Plain hand-written HTML, easy to edit.
 CNAME                   The custom domain
@@ -219,9 +219,11 @@ board knows the facts behind some of the entries below.
   alongside. A German translation is worth considering, since the association
   is registered in Germany.
 
-- **Application deadline.** The application section reads *"our first intake by
-  14.09.2026"*, which has passed. It needs a new date, or different wording if
-  applications have closed.
+- **Membership applications in the privacy notice.** The application section
+  and every link to the Tally form were removed from the home page in November
+  2026. Section 6 of the privacy notice still describes that form. Decide
+  whether it stays, for applications already received, or goes, and change it
+  in `scripts/legal_content.py`.
 
 - **Footer date.** The footer reads "Last Updated: 16-09-26" in `DD-MM-YY` form.
   Worth updating when the content next changes meaningfully.

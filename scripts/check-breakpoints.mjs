@@ -47,13 +47,24 @@ const HOME_ORDER = [
   'STUDENTS FROM',
   'PARTNERS',
   'STRONG PARTNERS',
-  'APPLICATION',
-  'JOIN ESRA',
   'GET IN CONTACT',
 ]
 
 /** Text that must be present at every width. */
-const HOME_REQUIRED = ['APPLY NOW', 'first intake', 'Who are we looking for?']
+const HOME_REQUIRED = ['STRONG PARTNERS', 'CONTACT US']
+
+/**
+ * Text that must not come back. The application section and every link to the
+ * application form were removed from the page in November 2026.
+ */
+const HOME_FORBIDDEN = ['APPLY NOW', 'JOIN ESRA', 'first intake']
+
+/**
+ * Partner links that must be visible, and inside the window, at every width.
+ * The logo row was drawn for three logos at fixed sizes; a fourth was added by
+ * hand, which is exactly the kind of change that clips on a phone.
+ */
+const PARTNER_LINKS = ['microagi.ai', 'embark.law', 'rerun.io']
 
 /**
  * Footer links. IMPRINT and PRIVACY are not optional: German law wants the
@@ -63,10 +74,11 @@ const FOOTER_LINKS = ['HOME', 'WHO WE ARE', 'PILLARS', 'MEMBER CLUBS', 'IMPRINT'
 
 /**
  * Text that must not only exist but be clickable-through, that is, not sitting
- * underneath something else. The JOIN ESRA heading spent its life hidden
- * behind the absolutely positioned dark panel between 634px and 809px.
+ * underneath something else. A heading in the old application section spent
+ * its life hidden behind an absolutely positioned panel between 634px and
+ * 809px.
  */
-const MUST_NOT_BE_COVERED = ['JOIN ESRA', 'Who are we looking for?', 'STRONG PARTNERS']
+const MUST_NOT_BE_COVERED = ['STRONG PARTNERS']
 const IMPRINT_REQUIRED = ['Register number: VR 211579', 'DE462819831', 'Privacy Policy', 'Controller']
 
 const MIME = {
@@ -174,6 +186,12 @@ const PROBE = `JSON.stringify((function () {
     })
     .map(function (a) { return a.textContent.trim(); });
 
+  // Partner logos: where each link sits and whether its box has any size.
+  var partners = [].slice.call(document.querySelectorAll('#partners a')).map(function (a) {
+    var r = a.getBoundingClientRect();
+    return { href: a.href, left: Math.round(r.left), right: Math.round(r.right), w: Math.round(r.width), h: Math.round(r.height), shown: !!a.offsetParent };
+  });
+
   // Anything sitting underneath another element. A heading can be present,
   // visible to a DOM query, and still completely hidden behind a panel.
   var covered = [];
@@ -209,6 +227,8 @@ const PROBE = `JSON.stringify((function () {
     numbers: texts.filter(function (x) { return /^0\\.\\d+\\/$/.test(x.t); }).map(function (x) { return x.t; }),
     labels: texts.map(function (x) { return x.t; }),
     footer: footer,
+    partners: partners,
+    hrefs: [].slice.call(document.querySelectorAll('a')).map(function (a) { return a.href; }),
     covered: covered,
     body: document.body.innerText
   };
@@ -253,6 +273,15 @@ function checkHome(width, d, fail) {
   }
   for (const want of HOME_REQUIRED) {
     if (!d.body.includes(want)) fail(`${width}px: required content missing: ${JSON.stringify(want)}`)
+  }
+  for (const bad of HOME_FORBIDDEN) {
+    if (d.body.toLowerCase().includes(bad.toLowerCase())) fail(`${width}px: ${JSON.stringify(bad)} is back on the page`)
+  }
+  if (d.hrefs.some((h) => h.includes('tally.so'))) fail(`${width}px: a link to the application form is back on the page`)
+  for (const want of PARTNER_LINKS) {
+    const p = d.partners.find((x) => x.href.includes(want))
+    if (!p || !p.shown || p.w < 20 || p.h < 10) fail(`${width}px: the partner link to ${want} is not visible`)
+    else if (p.left < 0 || p.right > width) fail(`${width}px: the partner link to ${want} runs off the window (${p.left}..${p.right})`)
   }
   for (const want of FOOTER_LINKS) {
     if (!d.footer.includes(want)) fail(`${width}px: the footer link "${want}" is not on the page`)

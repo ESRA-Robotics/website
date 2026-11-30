@@ -162,8 +162,12 @@ In document order, with the anchor used by the navigation:
 | 0.3/ | `#mission` | The three pillars: Connect, Enable, Promote |
 | 0.4/ | `#network` | "OUR GROWING MEMBER NETWORK", the logo grid and the university logos |
 | 0.5/ | `#partners` | "STRONG PARTNERS" and the partner logos |
-| 0.6/ | `#partners-1` | "JOIN ESRA", the intake date and the APPLY NOW panel |
-| 0.7/ | — | "GET IN CONTACT" and the footer |
+| 0.6/ | — | "GET IN CONTACT" and the footer |
+
+Until November 2026 there was an application section at 0.6/, "JOIN ESRA" with
+an intake date and an APPLY NOW panel, and the contact section was 0.7/. It was
+removed together with the APPLICATION item in the top navigation, the APPLY NOW
+button in the header and the "Join us" link in the footer.
 
 The numbers used to run 0.1, 0.2, 0.3, 0.4, 0.4, 0.5, 0.6, with partners
 repeating the member network's 0.4 and everything after it one short. They were
@@ -182,9 +186,21 @@ copy, and remember they are claims the association is making publicly.
 
 ## The application form
 
-The "APPLY NOW" buttons and the application section link to an external Tally
-form at `https://tally.so/r/5BAxlN`. The form itself is not in this repository
-and is edited on tally.so. The link appears five times in `index.html`.
+The site no longer links to an application form. The "APPLY NOW" buttons and
+the application section used to link to an external Tally form; all of them
+were removed in November 2026, and `scripts/check-breakpoints.mjs` fails if a
+link to tally.so or the words APPLY NOW come back. Section 6 of the privacy
+notice still describes the form, see the open items in the README.
+
+## Partner logos
+
+The partner row in section 0.5/ holds MicroAGI, embark.law, Rerun and Earthling.
+The first, second and fourth are Framer components. Rerun was added by hand: a
+plain anchor with the class `esra-partner-rerun`, present in `index.html` and
+in the home bundle, pointing at `assets/images/rerun-wordmark-black.svg`. Its
+size, and the rules that let the row wrap below 1200px, are in the
+`esra-mobile-fixes` stylesheet. Add a further partner the same way, and add its
+host to `PARTNER_LINKS` in `scripts/check-breakpoints.mjs`.
 
 ---
 
