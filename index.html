@@ -123,8 +123,8 @@
    2. The footer link column was excluded below 634px.
 
    3. The partner logo row was drawn for exactly three logos at fixed pixel
-      heights. Rerun is a fourth, added by hand, so the row is allowed to grow
-      and wrap instead of clipping.
+      heights, centred. Rerun is a fourth, added by hand, and the row is now
+      a left-aligned grid that grows instead of clipping.
 
    4. The top navigation had a short divider between APPLICATION and the
       European Robotics House link, absolutely positioned at a fixed pixel
@@ -189,19 +189,40 @@
   width: 150px;
   height: auto;
 }
-/* Below 1200px the row is 693px wide or a fixed-height column, sized for
-   three logos. Let it take the height it needs and wrap. */
+/* The row is laid out as a grid that fills from the left, in line with the
+   heading above it, and adds rows as partners are added. Framer drew it as a
+   centred strip at a fixed pixel width and height for exactly three logos. */
+.framer-SxfM8 .framer-1aph297,
+.framer-SxfM8 .framer-etf5jp {
+  width: 100% !important;
+  height: auto !important;
+  overflow: visible !important;
+  align-items: flex-start !important;
+}
+.framer-SxfM8 .framer-etf5jp {
+  padding: 16px 0 28px !important;
+  /* its own bottom rule doubled up with the section's once it was full width */
+  --border-bottom-width: 0px !important;
+}
+.framer-SxfM8 .framer-1xweuhh {
+  display: grid !important;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  justify-items: start;
+  align-items: center;
+  gap: 36px 32px !important;
+  width: 100% !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+/* the linked logos carry 15px of padding and the unlinked one none; drop it
+   so every logo starts on the grid line and the rows are evenly spaced */
+.framer-SxfM8 .framer-1xweuhh > a { padding: 0 !important; }
+/* four across on a wide screen, two on a tablet, one on a phone */
 @media (max-width: 1199.98px) {
-  .framer-SxfM8 .framer-1aph297,
-  .framer-SxfM8 .framer-1xweuhh {
-    height: auto !important;
-    overflow: visible !important;
-  }
-  .framer-SxfM8 .framer-1xweuhh {
-    flex-wrap: wrap;
-    row-gap: 8px;
-    padding: 16px 0 !important;
-  }
+  .framer-SxfM8 .framer-1xweuhh { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 633.98px) {
+  .framer-SxfM8 .framer-1xweuhh { grid-template-columns: minmax(0, 1fr); gap: 28px !important; }
 }
 </style>
 </head>
