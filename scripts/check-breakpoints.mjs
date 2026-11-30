@@ -32,7 +32,16 @@ const ROOT = resolve(import.meta.dirname, '..')
 const PORT = 8123
 
 /** One width inside each of the five Framer breakpoints, plus a small phone. */
-const WIDTHS = [320, 500, 700, 1000, 1300, 1600]
+const ALL_WIDTHS = [320, 500, 700, 1000, 1300, 1600]
+// ESRA_WIDTHS=700 node scripts/check-breakpoints.mjs  runs just one width,
+// which is the quickest way to debug a failure at a particular size.
+const WIDTHS = process.env.ESRA_WIDTHS
+  ? process.env.ESRA_WIDTHS.split(',').map(Number)
+  : ALL_WIDTHS
+
+// No single browser call may take longer than this. Without it, one call that
+// never returns (it happened) leaves CI hanging for half an hour.
+const CALL_TIMEOUT_MS = 30000
 
 /**
  * Sections of the home page, in the order a visitor should meet them.
@@ -67,6 +76,18 @@ const FOOTER_LINKS = ['HOME', 'WHO WE ARE', 'PILLARS', 'MEMBER CLUBS', 'IMPRINT'
  * behind the absolutely positioned dark panel between 634px and 809px.
  */
 const MUST_NOT_BE_COVERED = ['JOIN ESRA', 'Who are we looking for?', 'STRONG PARTNERS']
+/**
+ * The hand-written pages generated from content/. Every one needs its own
+ * required text, plus links to the imprint and the privacy notice in the
+ * footer, which the law wants reachable from every page.
+ */
+const GENERATED_PAGES = [
+  { path: '/clubs/', required: ['The network', 'ETH Robotics Club', 'roboTUM', 'All clubs'], map: true },
+  { path: '/partners/', required: ['Strong partners', 'MicroAGI', 'Embark Law', 'Earthling VC'] },
+  { path: '/activities/', required: ['What we do', 'Connect', 'Enable', 'Promote'] },
+]
+const LEGAL_LINKS = ['Imprint', 'Privacy']
+
 const IMPRINT_REQUIRED = ['Register number: VR 211579', 'DE462819831', 'Privacy Policy', 'Controller']
 
 const MIME = {
@@ -136,7 +157,15 @@ async function connect(chromePath) {
     }
   }
   const send = (method, params = {}) =>
-    new Promise((r) => { const i = ++id; pending.set(i, r); ws.send(JSON.stringify({ id: i, method, params })) })
+    new Promise((resolve, reject) => {
+      const i = ++id
+      const timer = setTimeout(() => {
+        pending.delete(i)
+        reject(new Error(`Chrome did not answer ${method} within ${CALL_TIMEOUT_MS / 1000}s`))
+      }, CALL_TIMEOUT_MS)
+      pending.set(i, (result) => { clearTimeout(timer); resolve(result) })
+      ws.send(JSON.stringify({ id: i, method, params }))
+    })
 
   await send('Page.enable')
   await send('Runtime.enable')
@@ -214,11 +243,14 @@ const PROBE = `JSON.stringify((function () {
   };
 })())`
 
-async function measure(send, url, width) {
+let lastStep = 'starting'
+
+async function measure(send, url, width, settle = 5500) {
+  lastStep = `${url} at ${width}px`
   await send('Emulation.setDeviceMetricsOverride',
     { width, height: 900, deviceScaleFactor: 1, mobile: width < 810 })
   await send('Page.navigate', { url })
-  await sleep(5500)
+  await sleep(settle)
   // Scroll the whole page so lazily-rendered sections settle.
   await send('Runtime.evaluate', {
     expression: `(async()=>{for(let y=0;y<document.body.scrollHeight;y+=400){window.scrollTo(0,y);await new Promise(r=>setTimeout(r,25));}window.scrollTo(0,0);})()`,
@@ -290,9 +322,50 @@ async function main() {
       for (const want of IMPRINT_REQUIRED) {
         if (!imprint.body.includes(want)) fail(`${width}px: imprint is missing ${JSON.stringify(want)}`)
       }
+      for (const page of GENERATED_PAGES) {
+        const d = await measure(send, `http://127.0.0.1:${PORT}${page.path}`, width, 1500)
+        if (d.overflow) {
+          fail(`${width}px: ${page.path} scrolls sideways (${d.scrollWidth}px in ${d.innerWidth}px)`)
+        }
+        // innerText applies CSS text-transform, so headings styled in capitals
+        // come back as "THE NETWORK". Compare without regard to case.
+        const body = d.body.toLowerCase()
+        for (const want of page.required) {
+          if (!body.includes(want.toLowerCase())) fail(`${width}px: ${page.path} is missing ${JSON.stringify(want)}`)
+        }
+        const footer = d.footer.map((t) => t.toLowerCase())
+        for (const want of LEGAL_LINKS) {
+          if (!footer.includes(want.toLowerCase())) fail(`${width}px: ${page.path} has no ${want} link in the footer`)
+        }
+        if (page.map) {
+          const r = await send('Runtime.evaluate', {
+            returnByValue: true,
+            expression: `JSON.stringify((function () {
+              var map = document.querySelector('[data-map]');
+              if (!map) return { pins: -1 };
+              var box = map.getBoundingClientRect();
+              var pins = [].slice.call(map.querySelectorAll('.pin'));
+              var outside = pins.filter(function (p) {
+                var r = p.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+                return cx < box.left || cx > box.right || cy < box.top || cy > box.bottom;
+              }).length;
+              var small = pins.filter(function (p) {
+                var r = p.getBoundingClientRect(); return r.width < 44 || r.height < 44;
+              }).length;
+              return { pins: pins.length, outside: outside, small: small };
+            })())`,
+          })
+          const m = JSON.parse(r.result.value)
+          if (m.pins < 1) fail(`${width}px: the clubs map has no pins (did clubs.js run?)`)
+          if (m.outside) fail(`${width}px: ${m.outside} map pin(s) sit outside the map`)
+          if (m.small) fail(`${width}px: ${m.small} map pin(s) are smaller than a 44px tap target`)
+        }
+      }
       console.log(`  checked ${String(width).padStart(4)}px`)
     }
     for (const e of errors) fail(`uncaught error in the page: ${String(e).split('\n')[0]}`)
+  } catch (err) {
+    fail(`the check itself stopped: ${err.message} (last step: ${lastStep})`)
   } finally {
     await kill()
     server.close()

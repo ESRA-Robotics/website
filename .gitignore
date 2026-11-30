@@ -8,3 +8,6 @@ __pycache__/
 # Daily activity log for the workspace aggregator. Never commit it:
 # GitHub Pages serves this repo root publicly, so it would be published.
 outbox/
+
+# Downloaded geodata used to draw the map. Rebuilt on demand.
+scripts/.cache/

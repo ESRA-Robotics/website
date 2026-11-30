@@ -1,0 +1,32 @@
+{
+  "_about": "WIREFRAME DATA. The eleven member clubs are real and were checked against their own websites on 2026-10-03. Every non-member entry is a placeholder to show the layout, and is marked placeholder: true. This file will be replaced by an export from Notion. Only public fields belong here: never owner, notes or pipeline stage.",
+  "countries": {
+    "AT": "Austria", "BE": "Belgium", "CH": "Switzerland", "DE": "Germany", "DK": "Denmark",
+    "ES": "Spain", "FI": "Finland", "FR": "France", "GB": "United Kingdom", "GR": "Greece",
+    "IE": "Ireland", "IT": "Italy", "NL": "Netherlands", "PL": "Poland", "PT": "Portugal", "SE": "Sweden"
+  },
+  "clubs": [
+    {"name": "ETH Robotics Club", "university": "ETH Zurich", "city": "Zurich", "website": "https://www.ethrobotics.ch/", "member": true, "logo": "/assets/images/24XbMZtBnJsehUafYBCk9VHWg.svg"},
+    {"name": "KN CybAiR", "university": "Poznań University of Technology", "city": "Poznań", "website": "https://cybair.put.poznan.pl/en/", "member": true, "logo": "/assets/images/6BnrmbQTUy5vnEljxSRzK8WUWA.svg"},
+    {"name": "roboTUM", "university": "Technical University of Munich", "city": "Munich", "website": "https://www.robotum.info/", "member": true, "logo": "/assets/images/C7aSBcLeWMPtW2ChSiBDffcs4KA.png"},
+    {"name": "RSA Delft", "university": "TU Delft", "city": "Delft", "website": "https://rsadelft.nl/", "member": true, "logo": "/assets/images/DrrhYssFAdHKNTVZ2GzKJU4ZUvs.svg"},
+    {"name": "AEA Polimi", "university": "Politecnico di Milano", "city": "Milan", "website": "https://www.aeapolimi.it/", "member": true, "logo": "/assets/images/HrY0Rd024TQaYBHtgumE8TTETM.webp"},
+    {"name": "KTH AI Society", "university": "KTH Royal Institute of Technology", "city": "Stockholm", "website": "https://kthais.com/", "member": true, "logo": "/assets/images/N5VcDLzPA5S6aUp6vbVwKa9Cs.png"},
+    {"name": "EPFL AI Team", "university": "EPFL", "city": "Lausanne", "website": "https://epflaiteam.ch/", "member": true, "logo": "/assets/images/RKWvN4glrqxD4vtnfZl6J8Bec.png"},
+    {"name": "TU Wien Robotics Club", "university": "TU Wien", "city": "Vienna", "website": "https://tuwrc.at/", "member": true, "logo": "/assets/images/f8IrJ0geUXg3ZdvOArk5kHBZK4E.png"},
+    {"name": "Unaite", "university": "École Polytechnique, CentraleSupélec, Télécom Paris and others", "city": "Paris", "website": "https://unaite.fr/", "member": true, "logo": "/assets/images/fjWsQDYhAzWgwoD0jNMPzT1ec0.png"},
+    {"name": "Robotics Collective Aachen", "university": "RWTH Aachen University", "city": "Aachen", "website": "https://roboticscollective.org/", "member": true, "logo": "/assets/images/rMR2rqzjM6x2Mc5ZKqDBIZM6Sw.png"},
+    {"name": "Team Polar", "university": "Eindhoven University of Technology", "city": "Eindhoven", "website": "https://www.teampolar.org/", "member": true, "logo": "/assets/images/sH8dvx8LXj7vYqzNC3FHSRqY.png"},
+
+    {"name": "Placeholder club", "university": "Example university", "city": "Munich",     "website": "", "member": false, "placeholder": true},
+    {"name": "Placeholder club", "university": "Example university", "city": "Leuven",     "website": "", "member": false, "placeholder": true},
+    {"name": "Placeholder club", "university": "Example university", "city": "Barcelona",  "website": "", "member": false, "placeholder": true},
+    {"name": "Placeholder club", "university": "Example university", "city": "Lisbon",     "website": "", "member": false, "placeholder": true},
+    {"name": "Placeholder club", "university": "Example university", "city": "Dublin",     "website": "", "member": false, "placeholder": true},
+    {"name": "Placeholder club", "university": "Example university", "city": "Edinburgh",  "website": "", "member": false, "placeholder": true},
+    {"name": "Placeholder club", "university": "Example university", "city": "Copenhagen", "website": "", "member": false, "placeholder": true},
+    {"name": "Placeholder club", "university": "Example university", "city": "Helsinki",   "website": "", "member": false, "placeholder": true},
+    {"name": "Placeholder club", "university": "Example university", "city": "Warsaw",     "website": "", "member": false, "placeholder": true},
+    {"name": "Placeholder club", "university": "Example university", "city": "Athens",     "website": "", "member": false, "placeholder": true}
+  ]
+}

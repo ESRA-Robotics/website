@@ -1,0 +1,20 @@
+{
+  "_about": "WIREFRAME DATA. The three pillars are copied from the live home page. Every initiative below is an empty placeholder until ESRA supplies real ones; Notion's initiatives and upcoming-events databases may already hold them.",
+  "pillars": [
+    {"number": "01", "title": "Connect", "summary": "Unifying Europe’s student robotics ecosystems across universities and borders.",
+     "lead": "ESRA connects student robotics ecosystems across borders through:",
+     "items": ["Pan-European hackathons and flagship events", "Cross-university technical collaboration", "Builder houses and focused build weeks", "A shared community layer for coordination, talent discovery, and communication"]},
+    {"number": "02", "title": "Enable", "summary": "Removing structural barriers to robotics innovation.",
+     "lead": "ESRA coordinates and distributes access to:",
+     "items": ["European-level funding and sponsorship", "Cloud and compute credits", "Robotics software tools", "Hardware partnerships and equipment access"]},
+    {"number": "03", "title": "Promote", "summary": "Elevating European robotics on the global stage.",
+     "lead": "ESRA platforms and amplifies:",
+     "items": ["New robotics initiatives and startups", "Member club events and achievements", "High-impact technical work emerging from European universities", "Connections to industry, investors, and global media networks"]}
+  ],
+  "initiatives": [
+    {"pillar": "Connect", "kind": "Flagship event", "title": "", "when": "", "where": "", "description": "", "link": ""},
+    {"pillar": "Connect", "kind": "Build week",     "title": "", "when": "", "where": "", "description": "", "link": ""},
+    {"pillar": "Enable",  "kind": "Programme",      "title": "", "when": "", "where": "", "description": "", "link": ""},
+    {"pillar": "Promote", "kind": "Showcase",       "title": "", "when": "", "where": "", "description": "", "link": ""}
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "_about": "WIREFRAME DATA. Partner names, links and logos are the ones on the live home page. Descriptions and tiers are placeholders until ESRA supplies the copy.",
+  "partners": [
+    {"name": "MicroAGI",      "website": "https://www.microagi.ai/",            "logo": "/assets/site/partner-microagi.svg", "tier": "Partner", "description": ""},
+    {"name": "Embark Law",    "website": "https://embark.law/de/",              "logo": "/assets/images/ed6vwa3G2YhJgE9RbrrbXtxuU.png", "tier": "Partner", "description": ""},
+    {"name": "Earthling VC",  "website": "",                                    "logo": "/assets/images/Zu0efAxNapMcTpq1AmPieVzNv70.png", "tier": "Partner", "description": ""}
+  ],
+  "related": [
+    {"name": "European Robotics House", "website": "https://www.european-robotics.house/", "description": ""}
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "_about": "City centre coordinates, [longitude, latitude]. The clubs file refers to cities by these names. Add a city here before using it; the generator fails on unknown ones.",
+  "Aachen":     {"lonlat": [6.0839, 50.7753],  "country": "DE"},
+  "Athens":     {"lonlat": [23.7275, 37.9838], "country": "GR"},
+  "Barcelona":  {"lonlat": [2.1734, 41.3851],  "country": "ES"},
+  "Copenhagen": {"lonlat": [12.5683, 55.6761], "country": "DK"},
+  "Delft":      {"lonlat": [4.3571, 52.0116],  "country": "NL"},
+  "Dublin":     {"lonlat": [-6.2603, 53.3498], "country": "IE"},
+  "Edinburgh":  {"lonlat": [-3.1883, 55.9533], "country": "GB"},
+  "Eindhoven":  {"lonlat": [5.4697, 51.4416],  "country": "NL"},
+  "Helsinki":   {"lonlat": [24.9384, 60.1699], "country": "FI"},
+  "Lausanne":   {"lonlat": [6.6323, 46.5197],  "country": "CH"},
+  "Leuven":     {"lonlat": [4.7005, 50.8798],  "country": "BE"},
+  "Lisbon":     {"lonlat": [-9.1393, 38.7223], "country": "PT"},
+  "Milan":      {"lonlat": [9.19, 45.4642],    "country": "IT"},
+  "Munich":     {"lonlat": [11.582, 48.1351],  "country": "DE"},
+  "Paris":      {"lonlat": [2.3522, 48.8566],  "country": "FR"},
+  "Poznań":     {"lonlat": [16.9252, 52.4064], "country": "PL"},
+  "Stockholm":  {"lonlat": [18.0686, 59.3293], "country": "SE"},
+  "Vienna":     {"lonlat": [16.3738, 48.2082], "country": "AT"},
+  "Warsaw":     {"lonlat": [21.0122, 52.2297], "country": "PL"},
+  "Zurich":     {"lonlat": [8.5417, 47.3769],  "country": "CH"}
+}

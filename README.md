@@ -106,6 +106,20 @@ perfect on a laptop and perfect in the markup:
 **Please do not judge a change by one window width.** Narrow the browser to
 phone size before you call anything done.
 
+### Editing the clubs, partners and activities pages
+
+These three pages are much easier than the home page. They are plain HTML,
+built from simple data files:
+
+```bash
+# edit content/clubs.json, content/partners.json or content/activities.json
+python3 scripts/build-pages.py
+python3 scripts/check.py
+```
+
+To add a club in a new city, add the city's coordinates to
+`content/cities.json` first. The build stops and tells you if you forget.
+
 ---
 
 ## How it is published
@@ -136,6 +150,10 @@ scripts/check-breakpoints.mjs  Renders every page at six widths
 scripts/edit-text.py    Changes copy in the HTML and the JavaScript together
 scripts/legal_content.py  The text of the imprint and privacy notice
 scripts/build-legal.py  Renders that text onto the legal page
+clubs/ partners/ activities/  New pages, generated from content/ (still a wireframe)
+content/                Data for those pages: clubs, partners, activities, the map
+scripts/build-pages.py  Builds the new pages from content/
+scripts/build-map.py    Draws the dotted Europe map, rarely needed
 docs/content-guide.md   Where each section's text and images live
 AGENTS.md               Instructions for AI coding agents
 ```
