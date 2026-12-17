@@ -232,7 +232,7 @@ are content hashes and carry no meaning, so here is the map:
 | `f8IrJ0geUXg3ZdvOArk5kHBZK4E.png` | tuwrc.at |
 | `fjWsQDYhAzWgwoD0jNMPzT1ec0.png` | unaite.fr |
 | `lAP2RNMmaseucxT6irw5C6W38M.png` | ethz.ch |
-| `rMR2rqzjM6x2Mc5ZKqDBIZM6Sw.png` | roboticscollective.org |
+| `rc-logo-with-text-black.svg` | roboticscollective.org |
 | `sH8dvx8LXj7vYqzNC3FHSRqY.png` | teampolar.org |
 | `vevCTNW8fK9EZfGUBFxMtEriVQ.png` | ip-paris.fr |
 
